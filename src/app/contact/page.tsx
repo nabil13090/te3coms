@@ -10,7 +10,7 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp'
 
 export const metadata: Metadata = {
   title: 'Contact | TE3COMS',
-  description: 'Demandez un devis ou un renseignement à TE3COMS, agence digitale à Marseille — réponse sous 24 h.',
+  description: 'Demandez un devis ou un renseignement à TE3COMS, agence web à Marseille — réponse sous 24 h.',
 }
 
 export default function ContactPage() {
@@ -30,47 +30,58 @@ export default function ContactPage() {
           description="Remplissez le formulaire : votre demande nous arrive directement par email et nous vous répondons sous 24 h ouvrées. Vous préférez WhatsApp ? C'est possible aussi."
         />
 
-        <section className="section-padding bg-stone-100 border-b border-stone-200">
-          <div className="container-wide grid lg:grid-cols-5 gap-8">
+        <section className="section-padding bg-[#F8FAFC] border-b border-slate-200">
+          <div className="container-wide grid lg:grid-cols-5 gap-6">
             <div className="lg:col-span-3">
               <ContactForm />
             </div>
-            <div className="lg:col-span-2 space-y-px bg-stone-200 border border-stone-200">
-              <div className="bg-white p-8">
+            <div className="lg:col-span-2 space-y-5">
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm">
                 <p className="eyebrow mb-6">Coordonnées</p>
                 <ul className="space-y-5">
-                  <li className="flex items-start gap-3 text-sm text-stone-500">
-                    <MessageCircle size={16} className="text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
+                  <li className="flex items-start gap-3 text-sm text-slate-600">
+                    <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                      <MessageCircle size={16} className="text-[#0055FF]" strokeWidth={1.5} />
+                    </span>
                     <a
                       href={waUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="hover:text-stone-900 transition-colors"
+                      className="hover:text-[#0055FF] transition-colors pt-2 font-medium"
                     >
                       WhatsApp — réponse rapide
                     </a>
                   </li>
-                  <li className="flex items-start gap-3 text-sm text-stone-500">
-                    <Mail size={16} className="text-stone-900 shrink-0 mt-0.5" strokeWidth={1.5} />
-                    <a href={`mailto:${CONTACT.email}`} className="hover:text-stone-900 transition-colors">
+                  <li className="flex items-start gap-3 text-sm text-slate-600">
+                    <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                      <Mail size={16} className="text-[#0055FF]" strokeWidth={1.5} />
+                    </span>
+                    <a
+                      href={`mailto:${CONTACT.email}`}
+                      className="hover:text-[#0055FF] transition-colors pt-2"
+                    >
                       {CONTACT.email}
                     </a>
                   </li>
-                  <li className="flex items-start gap-3 text-sm text-stone-500">
-                    <MapPin size={16} className="text-stone-900 shrink-0 mt-0.5" strokeWidth={1.5} />
-                    {CONTACT.city}
+                  <li className="flex items-start gap-3 text-sm text-slate-600">
+                    <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                      <MapPin size={16} className="text-[#0055FF]" strokeWidth={1.5} />
+                    </span>
+                    <span className="pt-2">{CONTACT.city}</span>
                   </li>
-                  <li className="flex items-start gap-3 text-sm text-stone-500">
-                    <Clock size={16} className="text-stone-900 shrink-0 mt-0.5" strokeWidth={1.5} />
-                    {CONTACT.hours}
+                  <li className="flex items-start gap-3 text-sm text-slate-600">
+                    <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                      <Clock size={16} className="text-[#0055FF]" strokeWidth={1.5} />
+                    </span>
+                    <span className="pt-2">{CONTACT.hours}</span>
                   </li>
                 </ul>
               </div>
-              <div className="bg-stone-900 text-white p-8">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500 mb-3">
+              <div className="rounded-2xl bg-gradient-to-br from-[#0055FF] to-[#0088FF] text-white p-8 shadow-lg">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-blue-100 mb-3">
                   WhatsApp
                 </p>
-                <p className="text-sm text-stone-400 leading-relaxed">
+                <p className="text-sm text-blue-50 leading-relaxed">
                   Besoin d&apos;une réponse rapide ? Cliquez sur « Plutôt sur WhatsApp » sous le formulaire :
                   votre message s&apos;ouvre déjà rédigé dans WhatsApp.
                 </p>

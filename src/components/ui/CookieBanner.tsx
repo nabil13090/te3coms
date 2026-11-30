@@ -39,25 +39,25 @@ export default function CookieBanner() {
     <div
       role="dialog"
       aria-label="Gestion des cookies"
-      className="fixed left-5 right-5 bottom-5 md:left-8 md:right-auto md:max-w-md border border-stone-200 bg-white p-5 z-[12000] shadow-none"
+      className="fixed left-5 right-5 bottom-5 md:left-8 md:right-auto md:max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-lg z-[12000] shadow-none"
     >
-      <p className="text-sm text-stone-500 leading-relaxed mb-4">
+      <p className="text-sm text-slate-500 leading-relaxed mb-4">
         Ce site n&apos;utilise que des cookies nécessaires à son fonctionnement. Si nous ajoutons un
         jour des outils de mesure d&apos;audience, ils ne seront activés qu&apos;avec votre accord.{' '}
-        <Link href="/confidentialite" className="underline hover:text-stone-900">
+        <Link href="/confidentialite" className="underline hover:text-slate-900">
           En savoir plus
         </Link>
       </p>
       <div className="flex gap-2">
         <button
           onClick={() => choose('refused')}
-          className="flex-1 py-2.5 border border-stone-200 font-mono text-[10px] uppercase tracking-widest text-stone-600 hover:bg-stone-50"
+          className="flex-1 py-2.5 border border-slate-200 font-mono text-[10px] uppercase tracking-widest text-slate-600 hover:bg-slate-50"
         >
           Refuser
         </button>
         <button
           onClick={() => choose('accepted')}
-          className="flex-1 py-2.5 bg-stone-900 text-white font-mono text-[10px] uppercase tracking-widest hover:bg-accent"
+          className="flex-1 py-2.5 bg-slate-900 text-white font-mono text-[10px] uppercase tracking-widest hover:bg-[#0055FF]"
         >
           Accepter
         </button>

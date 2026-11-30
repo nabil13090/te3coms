@@ -131,31 +131,36 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
     }
   }
 
+  const inputClass =
+    'w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 text-sm outline-none focus:border-[#0055FF] focus:bg-white transition-colors placeholder:text-slate-400'
+
   return (
     <form
-      className={`border border-stone-200 bg-white p-8 md:p-10 ${compact ? '' : 'max-w-2xl'}`}
+      className={`rounded-2xl border border-slate-200/90 bg-white p-7 md:p-9 shadow-sm ${compact ? '' : 'max-w-2xl'}`}
       onSubmit={handleSubmit}
       encType="multipart/form-data"
     >
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-400 mb-2">
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0055FF] font-semibold mb-2">
         Devis & renseignements
       </p>
-      <h3 className="font-display text-2xl font-semibold tracking-tight text-stone-900 mb-2">
+      <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 mb-2">
         Parlez-nous de votre projet
       </h3>
-      <p className="text-sm text-stone-500 mb-6">
+      <p className="text-sm text-slate-500 mb-6">
         Votre demande nous parvient directement par email, avec vos photos. Vous préférez
         WhatsApp ? Un bouton est prévu en bas du formulaire.
       </p>
-      {/* Champ piège anti-spam (invisible pour les humains) */}
+      {/* Champ piège anti-spam */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-      <div className="grid grid-cols-2 gap-px bg-stone-200 border border-stone-200 mb-px">
+      <div className="grid grid-cols-2 gap-2 mb-5">
         <button
           type="button"
           onClick={() => setRequestType('devis')}
-          className={`p-4 text-left font-mono text-[10px] uppercase tracking-widest transition-colors ${
-            requestType === 'devis' ? 'bg-accent text-white' : 'bg-white text-stone-600 hover:bg-stone-50'
+          className={`rounded-xl p-3.5 text-left font-mono text-[10px] uppercase tracking-widest transition-all border ${
+            requestType === 'devis'
+              ? 'bg-gradient-to-r from-[#0055FF] to-[#0088FF] text-white border-transparent shadow-sm'
+              : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-blue-300'
           }`}
         >
           Demande de devis
@@ -163,19 +168,19 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
         <button
           type="button"
           onClick={() => setRequestType('renseignement')}
-          className={`p-4 text-left font-mono text-[10px] uppercase tracking-widest transition-colors ${
+          className={`rounded-xl p-3.5 text-left font-mono text-[10px] uppercase tracking-widest transition-all border ${
             requestType === 'renseignement'
-              ? 'bg-accent text-white'
-              : 'bg-white text-stone-600 hover:bg-stone-50'
+              ? 'bg-gradient-to-r from-[#0055FF] to-[#0088FF] text-white border-transparent shadow-sm'
+              : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-blue-300'
           }`}
         >
           Renseignement
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-stone-200 border border-stone-200 border-t-0 mb-px">
-        <div className="bg-white p-4">
-          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 mb-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-2 font-semibold">
             Prénom *
           </label>
           <input
@@ -183,11 +188,11 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
             required
             type="text"
             autoComplete="given-name"
-            className="w-full bg-transparent text-stone-900 text-sm outline-none border-b border-stone-200 pb-2 focus:border-stone-900 transition-colors"
+            className={inputClass}
           />
         </div>
-        <div className="bg-white p-4">
-          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 mb-2">
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-2 font-semibold">
             Nom *
           </label>
           <input
@@ -195,11 +200,11 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
             required
             type="text"
             autoComplete="family-name"
-            className="w-full bg-transparent text-stone-900 text-sm outline-none border-b border-stone-200 pb-2 focus:border-stone-900 transition-colors"
+            className={inputClass}
           />
         </div>
-        <div className="bg-white p-4">
-          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 mb-2">
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-2 font-semibold">
             Téléphone *
           </label>
           <input
@@ -208,32 +213,22 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
             type="tel"
             autoComplete="tel"
             placeholder="06 12 34 56 78"
-            className="w-full bg-transparent text-stone-900 text-sm outline-none border-b border-stone-200 pb-2 focus:border-stone-900 transition-colors"
+            className={inputClass}
           />
         </div>
-        <div className="bg-white p-4">
-          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 mb-2">
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-2 font-semibold">
             Email
           </label>
-          <input
-            name="email"
-            type="email"
-            autoComplete="email"
-            className="w-full bg-transparent text-stone-900 text-sm outline-none border-b border-stone-200 pb-2 focus:border-stone-900 transition-colors"
-          />
+          <input name="email" type="email" autoComplete="email" className={inputClass} />
         </div>
       </div>
 
-      <div className="border border-stone-200 border-t-0 p-4 mb-px bg-white">
-        <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 mb-2">
+      <div className="mb-4">
+        <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-2 font-semibold">
           Type de projet *
         </label>
-        <select
-          name="projectType"
-          required
-          className="w-full bg-transparent text-stone-900 text-sm outline-none border-b border-stone-200 pb-2"
-          defaultValue=""
-        >
+        <select name="projectType" required className={inputClass} defaultValue="">
           <option value="" disabled>
             Sélectionnez…
           </option>
@@ -245,8 +240,8 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
         </select>
       </div>
 
-      <div className="border border-stone-200 border-t-0 p-4 mb-px bg-white">
-        <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 mb-2">
+      <div className="mb-4">
+        <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-2 font-semibold">
           Message *
         </label>
         <textarea
@@ -254,18 +249,17 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
           required
           rows={5}
           placeholder="Décrivez votre projet, vos délais, votre budget indicatif…"
-          className="w-full bg-transparent text-stone-900 text-sm outline-none resize-none"
+          className={`${inputClass} resize-none`}
         />
       </div>
 
-      {/* Photos chantier / références */}
-      <div className="border border-stone-200 border-t-0 p-4 mb-6 bg-stone-50">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 mb-6">
         <div className="flex items-start justify-between gap-3 mb-3">
           <div>
-            <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 mb-1">
+            <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-1 font-semibold">
               Photos du chantier / références
             </label>
-            <p className="text-xs text-stone-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               Ajoutez jusqu&apos;à {MAX_IMAGES} images (site actuel, maquettes, photos), {MAX_SIZE_MB} Mo
               max chacune. Elles sont jointes à votre demande.
             </p>
@@ -273,7 +267,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="shrink-0 inline-flex items-center gap-2 px-3 py-2 bg-white border border-stone-200 font-mono text-[10px] uppercase tracking-widest text-stone-700 hover:border-accent hover:text-accent transition-colors"
+            className="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono text-[10px] uppercase tracking-widest text-slate-700 hover:border-[#0055FF] hover:text-[#0055FF] transition-colors"
           >
             <ImagePlus size={14} />
             Ajouter
@@ -292,13 +286,16 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
         {previews.length > 0 && (
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
             {previews.map((p, i) => (
-              <div key={p.url} className="relative aspect-square border border-stone-200 bg-white overflow-hidden">
+              <div
+                key={p.url}
+                className="relative aspect-square rounded-xl border border-slate-200 bg-white overflow-hidden"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.url} alt={p.file.name} className="w-full h-full object-cover" />
                 <button
                   type="button"
                   onClick={() => removeImage(i)}
-                  className="absolute top-1 right-1 w-6 h-6 bg-stone-900/80 text-white flex items-center justify-center hover:bg-accent"
+                  className="absolute top-1.5 right-1.5 w-6 h-6 rounded-lg bg-slate-900/80 text-white flex items-center justify-center hover:bg-[#0055FF]"
                   aria-label="Retirer l'image"
                 >
                   <X size={12} />
@@ -311,12 +308,12 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
 
       {(status === 'hint' || status === 'error' || status === 'sent') && hint && (
         <p
-          className={`text-sm mb-4 p-3 border ${
+          className={`text-sm mb-4 p-3 rounded-xl border ${
             status === 'error'
               ? 'bg-red-50 border-red-200 text-red-800'
               : status === 'sent'
               ? 'bg-green-50 border-green-200 text-green-800'
-              : 'bg-accent-light border-accent/30 text-accent'
+              : 'bg-blue-50 border-blue-200 text-[#0055FF]'
           }`}
         >
           {hint}
@@ -333,7 +330,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
           <button
             type="button"
             onClick={(e) => handleWhatsApp(e.currentTarget.form)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-stone-200 font-mono text-[10px] uppercase tracking-widest text-stone-700 hover:border-accent hover:text-accent transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 font-mono text-[10px] uppercase tracking-widest text-slate-700 hover:border-[#0055FF] hover:text-[#0055FF] transition-colors"
           >
             <MessageCircle size={15} strokeWidth={1.5} />
             Plutôt sur WhatsApp

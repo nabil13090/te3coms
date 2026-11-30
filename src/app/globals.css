@@ -2,142 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: #FAFAF8;
-  color: #0A0A0A;
+  background: #F8FAFC;
+  color: #0F172A;
   overflow-x: hidden;
 }
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #F0EFEB; }
-::-webkit-scrollbar-thumb { background: #C8C7C0; }
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
 
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @layer components {
   .section-padding {
-    @apply px-5 md:px-8 lg:px-10 xl:px-14 py-16 md:py-24;
+    @apply px-5 md:px-8 lg:px-12 py-16 md:py-24;
   }
 
   .container-wide {
-    @apply w-full max-w-none mx-auto px-5 md:px-8 lg:px-10 xl:px-14;
-  }
-
-  .border-grid {
-    @apply border border-stone-200;
+    @apply w-full max-w-[1280px] mx-auto px-5 md:px-8;
   }
 
   .eyebrow {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-stone-500;
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0055FF];
   }
 
+  /* Proportions harmonieuses et équilibrées (ni trop grosses, ni tassées) */
   .heading-xl {
-    @apply font-display text-[2.4rem] md:text-[3.25rem] lg:text-[4.25rem] xl:text-[4.75rem] font-semibold tracking-[-0.03em] text-stone-900 leading-[1.02];
+    @apply font-display text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem] lg:text-[3.5rem] font-bold tracking-[-0.025em] text-slate-900 leading-[1.12];
   }
 
   .heading-lg {
-    @apply font-display text-[1.75rem] md:text-[2.35rem] font-semibold tracking-[-0.025em] text-stone-900 leading-[1.08];
+    @apply font-display text-[1.75rem] md:text-[2.25rem] lg:text-[2.5rem] font-bold tracking-[-0.02em] text-slate-900 leading-[1.15];
   }
 
   .body-lg {
-    @apply text-[1.05rem] md:text-[1.125rem] text-stone-500 leading-[1.75];
+    @apply text-base md:text-[1.08rem] text-slate-600 leading-[1.7];
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-accent text-white text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-150 hover:bg-accent-bright;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0055FF] to-[#0088FF] text-white text-sm font-semibold transition-all duration-200 hover:shadow-[0_10px_25px_rgba(0,85,255,0.28)] hover:-translate-y-0.5;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-accent bg-transparent text-accent text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-150 hover:bg-accent hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-semibold transition-all duration-200 hover:border-[#0055FF] hover:text-[#0055FF] shadow-sm;
   }
 
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-white/50 text-white text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-150 hover:bg-white hover:text-stone-900;
-  }
-
-  .cell {
-    @apply border border-stone-200 bg-white p-6 md:p-8;
-  }
-
-  .cell-muted {
-    @apply border border-stone-200 bg-stone-100 p-6 md:p-8;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/30 bg-white/10 text-white text-sm font-semibold transition-all duration-200 hover:bg-white hover:text-slate-900;
   }
 
   .tag {
-    @apply inline-block font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 border text-stone-600 bg-stone-50 border-stone-200;
+    @apply inline-flex items-center font-mono text-[11px] font-medium px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600;
   }
 
   .tag-accent {
-    @apply tag bg-accent-light border-accent text-accent;
+    @apply inline-flex items-center font-mono text-[11px] font-semibold px-3 py-1 rounded-lg border border-blue-200 bg-blue-50 text-[#0055FF];
   }
 
   .tag-amber {
-    @apply tag bg-amber-50 border-brand-amber text-amber-700;
-  }
-
-  .section-rule {
-    @apply w-full border-t border-stone-200;
+    @apply inline-flex items-center font-mono text-[11px] font-semibold px-3 py-1 rounded-lg border border-sky-200 bg-sky-50 text-sky-700;
   }
 
   .card {
-    @apply border border-stone-200 bg-white;
+    @apply rounded-2xl border border-slate-200/90 bg-white shadow-sm;
   }
 }
 
-section { position: relative; z-index: 1; }
+section {
+  position: relative;
+  z-index: 1;
+}
 
-/* Grille de fond hero */
-.bg-grid-lines {
+/* Fond lumineux doux aux couleurs du logo TE3COMS */
+.bg-hero-glow {
+  background-color: #FFFFFF;
   background-image:
-    linear-gradient(to right, #CBD5E1 1px, transparent 1px),
-    linear-gradient(to bottom, #CBD5E1 1px, transparent 1px);
-  background-size: 64px 64px;
+    radial-gradient(at 20% 0%, rgba(0, 85, 255, 0.07) 0px, transparent 50%),
+    radial-gradient(at 80% 10%, rgba(0, 163, 255, 0.08) 0px, transparent 45%);
 }
 
-.bg-grid-lines-tint {
-  background-color: #F0F5FA;
+.bg-subtle-grid {
+  background-size: 36px 36px;
   background-image:
-    linear-gradient(to right, rgba(30, 58, 95, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 58, 95, 0.08) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.geo-block {
-  position: absolute;
-  border: 1px solid #C8C7C0;
-  pointer-events: none;
-}
-
-.geo-fill {
-  background: #DBEAFE;
-  border: 1px solid #2563EB;
-}
-
-.geo-fill-warm {
-  background: #FEF3C7;
-  border: 1px solid #F59E0B;
-}
-
-.geo-fill-accent {
-  background: #E8EDF4;
-  border: 1px solid #1E3A5F;
-}
-
-.geo-outline {
-  background: transparent;
-  border: 1px solid #2563EB;
-}
-
-.geo-solid {
-  background: #1E3A5F;
-}
-
-.geo-solid-warm {
-  background: #F59E0B;
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
 }

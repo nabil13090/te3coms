@@ -12,19 +12,21 @@ export interface ProjectResult {
   label: string
 }
 
+export type ProjectCategory =
+  | 'Sport & Athlètes'
+  | 'Bâtiment & Énergie'
+  | 'Corporate & Conseil'
+  | 'Industrie & Marques'
+
 export interface MarketplaceProject {
   id: number
   slug: string
   name: string
-  category:
-    | 'Medical'
-    | 'Garage et vente vehicule'
-    | 'Batiment'
-    | 'Services locaux'
-    | 'SaaS metier'
-    | 'Gestion locative'
-    | 'Hotel et conciergerie'
+  category: ProjectCategory
+  projectType: string
   status: ProjectStatus
+  featured?: boolean
+  highlightMetric?: string
   shortDesc: string
   fullDesc: string
   context: string
@@ -37,7 +39,9 @@ export interface MarketplaceProject {
   techStack: ProjectTechStack
   results: ProjectResult[]
   demoUrl: string
+  isExternalLive?: boolean
   accentColor: string
   screenshot?: string
   mockupImage?: string
 }
+

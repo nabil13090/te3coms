@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import PageHero from '@/components/ui/PageHero'
 import Process from '@/components/sections/Process'
+import Cta from '@/components/sections/Cta'
 import { AGENCY, STATS } from '@/lib/data'
 
 export const metadata: Metadata = {
@@ -24,40 +23,44 @@ export default function AgencePage() {
           description={AGENCY.description}
         />
 
-        <section className="section-padding bg-stone-100 border-b border-stone-200">
-          <div className="container-wide grid md:grid-cols-3 border border-stone-200 bg-white">
+        <section className="section-padding bg-[#F8FAFC] border-b border-slate-200">
+          <div className="container-wide grid md:grid-cols-3 gap-5">
             {AGENCY.values.map((value, i) => (
-              <div key={value.title} className={`p-8 md:p-10 ${i < AGENCY.values.length - 1 ? 'md:border-r border-stone-200 border-b md:border-b-0' : ''}`}>
-                <p className="font-mono text-xs text-stone-400 mb-3">0{i + 1}</p>
-                <h2 className="font-display text-xl font-semibold mb-3">{value.title}</h2>
-                <p className="text-sm text-stone-500 leading-relaxed">{value.desc}</p>
+              <div
+                key={value.title}
+                className="rounded-2xl border border-slate-200/90 bg-white p-8 md:p-10 shadow-sm hover:border-[#0055FF]/40 hover:shadow-md transition-all"
+              >
+                <span className="inline-flex w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#0055FF] font-mono text-sm font-bold items-center justify-center mb-5">
+                  0{i + 1}
+                </span>
+                <h2 className="font-display text-xl font-bold mb-3 text-slate-900">{value.title}</h2>
+                <p className="text-sm text-slate-600 leading-relaxed">{value.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="py-14 border-b border-stone-200 bg-white">
-          <div className="container-wide grid grid-cols-2 md:grid-cols-4 border border-stone-200">
-            {STATS.map((stat, i) => (
-              <div key={stat.label} className={`p-6 text-center ${i < STATS.length - 1 ? 'border-r border-stone-200' : ''}`}>
-                <p className="font-display text-3xl font-semibold tracking-tight mb-1">{stat.value}{stat.suffix}</p>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500">{stat.label}</p>
+        <section className="py-14 border-b border-slate-200 bg-white">
+          <div className="container-wide grid grid-cols-2 md:grid-cols-4 gap-5">
+            {STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-6 text-center shadow-sm"
+              >
+                <p className="font-display text-3xl font-bold tracking-tight mb-1 text-slate-900">
+                  {stat.value}
+                  {stat.suffix}
+                </p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         <Process />
-
-        <section className="section-padding bg-accent text-white">
-          <div className="container-wide text-center">
-            <h2 className="font-display text-3xl font-semibold tracking-tight mb-6">Collaborons.</h2>
-            <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-white text-stone-900 font-mono text-[11px] uppercase tracking-widest hover:bg-stone-100 transition-colors">
-              Nous contacter
-              <ArrowRight size={16} strokeWidth={1.5} />
-            </Link>
-          </div>
-        </section>
+        <Cta />
       </main>
       <Footer />
     </>

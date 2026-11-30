@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 type ButtonProps = {
   href: string
@@ -28,7 +28,6 @@ export function SectionHeader({
   title,
   description,
   align = 'left',
-  dark = false,
 }: {
   index?: string
   eyebrow: string
@@ -38,23 +37,26 @@ export function SectionHeader({
   dark?: boolean
 }) {
   const alignClass = align === 'center' ? 'text-center mx-auto items-center' : 'items-start'
-  const maxW = align === 'center' ? 'max-w-4xl' : 'max-w-4xl'
 
   return (
-    <div className={`flex flex-col gap-5 mb-12 md:mb-16 ${alignClass} ${maxW}`}>
-      <div className={`flex items-center gap-4 ${align === 'center' ? 'justify-center' : ''}`}>
+    <div className={`flex flex-col gap-3.5 mb-12 md:mb-14 max-w-3xl ${alignClass}`}>
+      <div
+        className={`inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg border border-blue-200/80 bg-blue-50/80 ${
+          align === 'center' ? 'justify-center' : ''
+        }`}
+      >
         {index && (
-          <span className={`font-mono text-sm font-medium ${dark ? 'text-brand-amber' : 'text-accent'}`}>
+          <span className="font-mono text-xs font-bold text-[#0055FF]">
             {index}
           </span>
         )}
-        <span className={`h-px flex-1 max-w-[48px] ${dark ? 'bg-brand-amber' : 'bg-accent'}`} />
-        <p className={`eyebrow ${dark ? '!text-amber-200' : '!text-accent'}`}>{eyebrow}</p>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#0055FF]" />
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0055FF]">
+          {eyebrow}
+        </p>
       </div>
-      <h2 className={`heading-lg ${dark ? 'text-white' : ''}`}>{title}</h2>
-      {description && (
-        <p className={`body-lg ${dark ? 'text-stone-400' : ''}`}>{description}</p>
-      )}
+      <h2 className="heading-lg text-slate-900">{title}</h2>
+      {description && <p className="body-lg text-slate-600">{description}</p>}
     </div>
   )
 }
@@ -63,10 +65,10 @@ export function ArrowLink({ href, children }: { href: string; children: React.Re
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent hover:text-brand-cobalt transition-colors group border-b border-accent pb-0.5"
+      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-xs text-slate-700 hover:border-[#0055FF] hover:text-[#0055FF] transition-all group shrink-0 shadow-sm"
     >
       {children}
-      <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} />
+      <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   )
 }

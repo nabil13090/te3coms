@@ -1,131 +1,108 @@
 ﻿'use client'
 
 import Link from 'next/link'
-import { ArrowRight, Star } from 'lucide-react'
-import { HERO_OFFER, TESTIMONIALS, CLIENT_LOGOS, CASE_STUDY } from '@/lib/data'
-import DeviceMockupImage from '@/components/ui/DeviceMockupImage'
+import Image from 'next/image'
+import {
+  ArrowRight,
+  Handshake,
+  Headset,
+  Rocket,
+  ShieldCheck,
+  Zap,
+} from 'lucide-react'
 
-const STAT_BLOCKS = [
-  { val: '20+', label: 'Projets livrés', className: 'bg-accent-light text-accent' },
-  { val: '100%', label: 'Clients satisfaits', className: 'bg-white text-stone-900' },
-  { val: '24h', label: 'Réponse garantie', className: 'bg-brand-cobalt text-white' },
-  { val: '699€', label: 'Landing dès', className: 'bg-brand-amber text-stone-900' },
+const TRUST_BADGES = [
+  { icon: ShieldCheck, line1: 'Qualité', line2: 'garantie' },
+  { icon: Headset, line1: 'Support', line2: 'réactif' },
+  { icon: Zap, line1: 'Livraison', line2: 'rapide' },
+  { icon: Handshake, line1: 'Partenaire', line2: 'de confiance' },
 ]
 
 export default function Hero() {
-  const featured = TESTIMONIALS[0]
-
   return (
-    <section className="relative pt-[56px] md:pt-[64px] border-b border-stone-200 overflow-hidden bg-white">
-      <div className="relative w-full">
-        <div className="grid lg:grid-cols-12 border-b border-stone-200">
-          <div className="lg:col-span-7 p-6 md:p-10 lg:p-12 xl:p-14 lg:border-r border-stone-200 border-b lg:border-b-0 bg-white">
-            <div className="flex flex-wrap items-center gap-3 mb-8">
-              <span className="tag-accent">Agence digitale · Marseille</span>
-              <span className="flex items-center gap-1 text-sm text-stone-600">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={14} fill="#F59E0B" stroke="#F59E0B" />
-                ))}
-                <span className="ml-1 font-medium">5.0 · 20+ projets</span>
+    <section className="relative pt-28 md:pt-36 pb-24 md:pb-32 overflow-hidden bg-[#021242] text-white min-h-[620px] lg:min-h-[680px] flex items-center">
+      {/* Vraie image de bannière fournie par l'utilisateur (rendu HD sans recompression Next.js) */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/screenshots/hero-banner-bg.jpg"
+          alt="Bannière TE3COMS Agence Web"
+          fill
+          priority
+          quality={100}
+          sizes="100vw"
+          className="object-cover object-right md:object-center scale-[1.02] [image-rendering:auto]"
+        />
+        {/* Voile léger uniquement sur mobile pour garder le texte 100% lisible par-dessus le laptop */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#02103A]/95 via-[#02154A]/80 to-transparent lg:from-transparent lg:via-transparent lg:to-transparent" />
+      </div>
+
+      <div className="container-wide relative z-10 w-full">
+        <div className="grid lg:grid-cols-12 gap-8 items-center">
+          {/* Colonne Gauche : Textes & Boutons interactifs placés exactement sur la zone bleue gauche de la bannière */}
+          <div className="lg:col-span-7 xl:col-span-6 pt-2">
+            {/* Badge Pilule Verre Dépoli */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#072366]/80 backdrop-blur-md border border-blue-400/30 mb-5 shadow-md">
+              <Zap size={14} className="text-amber-400 fill-amber-400 shrink-0" />
+              <span className="text-xs md:text-[13px] font-medium text-blue-50 tracking-wide">
+                Agence Web &amp; Solutions Numériques
               </span>
             </div>
 
-            <h1 className="heading-xl mb-8 max-w-5xl">
-              Nous créons des sites &amp; outils digitaux qui{' '}
-              <span className="text-accent">apportent des clients.</span>
+            {/* Titre Principal */}
+            <h1 className="font-display text-[2.4rem] sm:text-[3.1rem] md:text-[3.6rem] xl:text-[3.9rem] font-extrabold tracking-tight leading-[1.06] mb-5 text-white drop-shadow-sm">
+              Donnez vie à vos idées <br />
+              avec{' '}
+              <span className="bg-gradient-to-r from-[#0099FF] via-[#00B4FF] to-[#38BDF8] bg-clip-text text-transparent">
+                TE3COMS
+              </span>
             </h1>
 
-            <p className="body-lg max-w-3xl mb-10">
-              Sites web, landing pages, SaaS et CRM sur mesure — une équipe qui comprend
-              votre métier et livre des produits rapides, crédibles et orientés résultats.
+            {/* Sous-titre */}
+            <p className="text-blue-100/95 text-sm sm:text-base md:text-[17px] leading-relaxed max-w-xl mb-8">
+              Conception de sites web modernes, développement sur mesure, référencement SEO et solutions digitales pour faire grandir votre activité.
             </p>
 
-            <div className="flex flex-wrap gap-3 mb-12">
-              <Link href="/contact" className="btn-primary">
-                Discuter de mon projet
-                <ArrowRight size={15} strokeWidth={1.5} />
-              </Link>
-              <Link href="/realisations" className="btn-secondary">
-                Voir les réalisations
-              </Link>
-            </div>
-
-            <div className="border-l-4 border-accent bg-accent-light/50 p-6 md:p-8 max-w-2xl xl:max-w-3xl">
-              <p className="text-sm md:text-base text-stone-700 leading-relaxed mb-4">
-                &ldquo;{featured.quote}&rdquo;
-              </p>
-              <p className="font-display font-semibold text-accent text-sm">{featured.author}</p>
-              <p className="text-xs text-stone-500">{featured.role}</p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col lg:min-h-0">
-            <Link
-              href={HERO_OFFER.cta}
-              className="group block p-6 md:p-8 xl:p-10 bg-gradient-to-br from-accent via-accent to-accent-bright text-white border-b border-accent-dark hover:from-accent-bright hover:to-brand-cobalt transition-all duration-300 shrink-0"
-            >
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-200 mb-3">
-                {HERO_OFFER.badge}
-              </p>
-              <p className="font-display text-xl md:text-2xl font-semibold mb-2">{HERO_OFFER.title}</p>
-              <p className="text-blue-100 text-sm md:text-base mb-5">{HERO_OFFER.subtitle}</p>
-              <div className="flex items-end gap-2 mb-5">
-                <span className="font-display text-5xl md:text-6xl xl:text-7xl font-semibold tracking-tighter leading-none text-brand-amber">
-                  {HERO_OFFER.price}
-                </span>
-                <span className="text-2xl md:text-3xl font-display mb-1">{HERO_OFFER.currency}</span>
-              </div>
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-white group-hover:gap-3 transition-all">
-                Voir l&apos;offre & le workflow
-                <ArrowRight size={14} strokeWidth={1.5} />
-              </span>
-            </Link>
-
-            <div className="relative flex-1 min-h-[320px] lg:min-h-[380px] border-b lg:border-b-0 border-stone-200 bg-white overflow-hidden">
-              <div className="relative z-10 h-full flex items-center justify-center p-4 md:p-8 lg:p-10">
-                <DeviceMockupImage
-                  src={CASE_STUDY.mockupImage}
-                  alt={`Aperçu du site ${CASE_STUDY.client}`}
-                  title={CASE_STUDY.client}
-                  subtitle="Dernière réalisation"
-                  href={CASE_STUDY.url}
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-b border-stone-200 px-8 md:px-12 xl:px-20 py-6 bg-accent-light">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent mb-4 text-center">
-            Ils nous font confiance
-          </p>
-          <div className="flex flex-wrap justify-center gap-x-10 xl:gap-x-16 gap-y-3">
-            {CLIENT_LOGOS.map((name) => (
-              <span
-                key={name}
-                className="font-display text-sm md:text-base font-semibold text-accent/80 uppercase tracking-wide"
+            {/* CTA principal */}
+            <div className="flex flex-wrap items-center gap-4 mb-10">
+              <Link
+                href="#services"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0066FF] to-[#0099FF] text-white font-semibold text-sm shadow-[0_10px_28px_rgba(0,119,255,0.55)] hover:shadow-[0_14px_35px_rgba(0,153,255,0.75)] hover:-translate-y-0.5 transition-all border border-sky-300/40"
               >
-                {name}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 border-b border-stone-200">
-          {STAT_BLOCKS.map((item, i) => (
-            <div
-              key={item.label}
-              className={`p-6 md:p-8 xl:p-10 text-center ${item.className} ${i < 3 ? 'border-r border-stone-200' : ''}`}
-            >
-              <p className="font-display text-2xl md:text-3xl xl:text-4xl font-semibold tracking-tight mb-1">
-                {item.val}
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-80">{item.label}</p>
+                <Rocket size={16} />
+                <span>Découvrir nos services</span>
+                <ArrowRight size={16} />
+              </Link>
             </div>
-          ))}
+
+            {/* 4 Piliers de réassurance avec séparateurs verticaux */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-xl">
+              {TRUST_BADGES.map((badge, i) => {
+                const Icon = badge.icon
+                return (
+                  <div
+                    key={badge.line1}
+                    className={`flex items-center gap-2.5 ${
+                      i < 3 ? 'sm:border-r sm:border-blue-400/25 sm:pr-3' : ''
+                    }`}
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-[#0077FF]/30 border border-sky-400/35 flex items-center justify-center text-sky-300 shrink-0 shadow-sm">
+                      <Icon size={18} />
+                    </div>
+                    <div className="text-xs leading-tight text-blue-100">
+                      <p className="font-medium">{badge.line1}</p>
+                      <p className="text-white font-semibold">{badge.line2}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Colonne Droite : Laisse apparaître le MacBook, l'iPhone, la plante et les 4 badges de hero-banner-bg.jpg */}
+          <div className="hidden lg:block lg:col-span-5 xl:col-span-6 min-h-[380px]" />
         </div>
       </div>
+
     </section>
   )
 }

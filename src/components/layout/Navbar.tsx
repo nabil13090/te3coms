@@ -5,16 +5,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
-import { NAV_LINKS } from '@/lib/data'
+import { ArrowRight, ChevronDown, Home, Menu, Rocket, X } from 'lucide-react'
 
-const NAV_COLORS = [
-  'hover:bg-amber-400 hover:text-stone-900',
-  'hover:bg-brand-cobalt hover:text-white',
-  'hover:bg-accent-bright hover:text-white',
-  'hover:bg-brand-sky hover:text-white',
-  'hover:bg-brand-violet hover:text-white',
-  'hover:bg-brand-coral hover:text-white',
+const MOCKUP_NAV = [
+  { href: '/', label: 'Accueil', isHome: true },
+  { href: '/services', label: 'Nos Services', hasDropdown: true },
+  { href: '/realisations', label: 'Nos Réalisations' },
+  { href: '/zones', label: 'SEO Local' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/agence', label: 'À propos' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
@@ -23,118 +23,125 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8)
+    const handleScroll = () => setScrolled(window.scrollY > 12)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [menuOpen])
 
   const isActive = (href: string) =>
-    pathname === href || (href !== '/' && pathname.startsWith(href))
+    href === '/' ? pathname === '/' : pathname.startsWith(href)
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 overflow-hidden transition-shadow duration-200 ${
-        scrolled ? 'shadow-lg' : ''
-      }`}
-    >
-      {/* Barre accent pleine largeur — pas de container qui casse le layout */}
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 pt-3.5 md:pt-5 pointer-events-none">
       <div
-        className={`flex items-stretch h-[56px] md:h-[64px] border-b-2 border-brand-amber ${
-          scrolled ? 'bg-accent-dark' : 'bg-accent'
+        className={`pointer-events-auto max-w-[1260px] mx-auto flex items-center justify-between px-4 md:px-7 h-16 md:h-[72px] rounded-full bg-white transition-all duration-300 ${
+          scrolled
+            ? 'shadow-[0_14px_40px_rgba(3,27,78,0.18)] border border-blue-100'
+            : 'shadow-[0_12px_35px_rgba(0,0,0,0.22)] border border-white/80'
         }`}
       >
-        <Link
-          href="/"
-          className="flex items-center shrink-0 px-5 md:px-8 border-r border-white/15 bg-accent-dark/30 hover:bg-accent-dark/50 transition-colors"
-        >
+        {/* Logo officiel TE3COMS */}
+        <Link href="/" className="flex items-center shrink-0">
           <Image
             src="/screenshots/logo.png"
-            alt="TE3COMS"
-            width={130}
-            height={36}
+            alt="TE3COMS — Des solutions numériques sur mesure"
+            width={175}
+            height={48}
             priority
-            className="w-[100px] md:w-[120px] h-auto brightness-0 invert"
+            className="w-[140px] md:w-[165px] h-auto object-contain"
           />
         </Link>
 
-        <nav className="hidden lg:flex items-stretch flex-1 min-w-0 overflow-x-auto scrollbar-none">
-          {NAV_LINKS.map((link, i) => {
+        {/* Liens centraux style maquette */}
+        <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+          {MOCKUP_NAV.map((link) => {
             const active = isActive(link.href)
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center shrink-0 px-3 xl:px-4 font-mono text-[10px] xl:text-[11px] uppercase tracking-[0.12em] border-r border-white/10 transition-colors whitespace-nowrap ${
+                className={`px-4 py-2 rounded-full text-[13.5px] font-semibold transition-all duration-200 inline-flex items-center gap-1.5 ${
                   active
-                    ? i === 0
-                      ? 'bg-amber-400 text-stone-900 font-semibold'
-                      : 'bg-white/15 text-white font-semibold'
-                    : i === 0
-                      ? 'bg-amber-500/25 text-amber-100 font-semibold'
-                      : `text-white/85 ${NAV_COLORS[i]}`
+                    ? 'bg-gradient-to-r from-[#0055FF] to-[#0077FF] text-white shadow-[0_4px_14px_rgba(0,85,255,0.35)]'
+                    : 'text-slate-700 hover:text-[#0055FF] hover:bg-blue-50/70'
                 }`}
               >
-                {link.label}
+                {link.isHome && <Home size={14} className={active ? 'text-white' : 'text-[#0055FF]'} />}
+                <span>{link.label}</span>
+                {link.hasDropdown && <ChevronDown size={14} className="opacity-70" />}
               </Link>
             )
           })}
         </nav>
 
-        <Link
-          href="/contact"
-          className="hidden lg:flex items-center shrink-0 px-5 xl:px-7 bg-brand-amber text-stone-900 font-mono text-[10px] xl:text-[11px] uppercase tracking-[0.12em] hover:bg-amber-300 transition-colors font-semibold border-l border-white/10"
-        >
-          Devis WhatsApp
-        </Link>
+        {/* Bouton Demander un devis avec fusée */}
+        <div className="hidden lg:flex items-center">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#0055FF] to-[#0088FF] text-white font-semibold text-[13.5px] shadow-[0_6px_20px_rgba(0,85,255,0.38)] hover:shadow-[0_8px_25px_rgba(0,85,255,0.55)] hover:-translate-y-0.5 transition-all"
+          >
+            <Rocket size={15} />
+            <span>Demander un devis</span>
+            <ArrowRight size={15} />
+          </Link>
+        </div>
 
+        {/* Bouton Mobile */}
         <button
-          className="lg:hidden flex items-center px-5 text-white ml-auto"
+          className="lg:hidden w-10 h-10 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0055FF]"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Fermer' : 'Menu'}
         >
-          {menuOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
 
+      {/* Menu Mobile */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="lg:hidden fixed inset-0 top-[56px] bg-accent-dark z-40 overflow-y-auto"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="pointer-events-auto lg:hidden mt-2.5 rounded-3xl bg-white border border-blue-100 p-5 shadow-2xl"
           >
-            <nav className="flex flex-col">
-              {NAV_LINKS.map((link, i) => {
+            <nav className="flex flex-col gap-1.5">
+              {MOCKUP_NAV.map((link) => {
                 const active = isActive(link.href)
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`px-6 py-4 font-mono text-sm uppercase tracking-widest border-b border-white/10 transition-colors ${
+                    className={`px-4 py-3 rounded-2xl font-display text-sm font-semibold flex items-center justify-between transition-colors ${
                       active
-                        ? 'bg-white/15 text-white'
-                        : i === 0
-                          ? 'bg-amber-500/20 text-amber-100'
-                          : 'text-white/85 hover:bg-white/10'
+                        ? 'bg-[#0055FF] text-white'
+                        : 'text-slate-700 hover:bg-blue-50'
                     }`}
                   >
-                    {link.label}
+                    <span className="flex items-center gap-2">
+                      {link.isHome && <Home size={15} />}
+                      {link.label}
+                    </span>
+                    <ArrowRight size={15} />
                   </Link>
                 )
               })}
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="m-5 flex items-center justify-center py-4 bg-brand-amber text-stone-900 font-mono text-sm uppercase tracking-widest font-semibold"
+                className="mt-3 flex items-center justify-center gap-2 py-3.5 rounded-full bg-gradient-to-r from-[#0055FF] to-[#0088FF] text-white font-semibold text-sm shadow-lg"
               >
-                Devis WhatsApp
+                <Rocket size={15} />
+                <span>Demander un devis</span>
+                <ArrowRight size={15} />
               </Link>
             </nav>
           </motion.div>

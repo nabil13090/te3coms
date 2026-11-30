@@ -12,14 +12,14 @@ export default function ConfidentialitePage() {
   return (
     <>
       <Navbar />
-      <main className="section-padding bg-stone-100">
-        <article className="container-wide max-w-3xl space-y-10 text-stone-600 text-sm leading-relaxed">
-          <h1 className="font-display text-3xl font-semibold text-stone-900">
+      <main className="section-padding bg-slate-100">
+        <article className="container-wide max-w-3xl space-y-10 text-slate-600 text-sm leading-relaxed">
+          <h1 className="font-display text-3xl font-semibold text-slate-900">
             Confidentialité, cookies &amp; mentions légales
           </h1>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-semibold text-stone-900">Données du formulaire de contact</h2>
+            <h2 className="font-display text-xl font-semibold text-slate-900">Données du formulaire de contact</h2>
             <p>
               Les informations saisies dans le formulaire (nom, prénom, téléphone, email, message et photos) sont
               envoyées par email à TE3COMS uniquement pour répondre à votre demande de devis ou de renseignement.
@@ -34,7 +34,7 @@ export default function ConfidentialitePage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-semibold text-stone-900">Cookies</h2>
+            <h2 className="font-display text-xl font-semibold text-slate-900">Cookies</h2>
             <p>
               Ce site n&apos;utilise que des éléments techniques nécessaires à son fonctionnement, dont
               l&apos;enregistrement de votre choix concernant les cookies (stocké dans votre navigateur). Aucun outil de
@@ -45,7 +45,7 @@ export default function ConfidentialitePage() {
           </section>
 
           <section id="mentions" className="space-y-3">
-            <h2 className="font-display text-xl font-semibold text-stone-900">Mentions légales</h2>
+            <h2 className="font-display text-xl font-semibold text-slate-900">Mentions légales</h2>
             <p>
               Éditeur : TE3COMS — {CONTACT.city}
               <br />

@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import PageHero from '@/components/ui/PageHero'
+import Cta from '@/components/sections/Cta'
 import { WORKFLOW_STEPS, PROCESS, LANDING_OFFER, DELIVERY_RANGES } from '@/lib/data'
 
 export const metadata: Metadata = {
@@ -23,53 +24,43 @@ export default function WorkflowPage() {
           description="Que ce soit une landing page à 699 € ou une plateforme SaaS complète, nous suivons une méthode éprouvée. Les délais varient selon le périmètre — jamais de promesse générique."
         />
 
-        {/* Timeline visuelle */}
-        <section className="section-padding bg-stone-100 border-b border-stone-200">
+        <section className="section-padding bg-[#F8FAFC] border-b border-slate-200">
           <div className="container-wide">
-            <p className="eyebrow mb-4">Landing page 699 €</p>
-            <h2 className="heading-lg mb-12">Workflow détaillé — 10 à 15 jours</h2>
-
-            <div className="relative">
-              <div className="hidden lg:block absolute left-[39px] top-0 bottom-0 w-px bg-stone-300" />
-              <div className="space-y-0 border border-stone-200 bg-white">
-                {WORKFLOW_STEPS.map((step, i) => (
-                  <div
-                    key={step.num}
-                    className={`grid lg:grid-cols-[80px_1fr] ${i < WORKFLOW_STEPS.length - 1 ? 'border-b border-stone-200' : ''}`}
-                  >
-                    <div className="hidden lg:flex items-start justify-center pt-8">
-                      <span className="relative z-10 w-10 h-10 bg-stone-900 text-white font-mono text-sm flex items-center justify-center">
-                        {step.num}
-                      </span>
-                    </div>
-                    <div className="p-6 md:p-8">
-                      <div className="flex flex-wrap items-center gap-3 mb-3 lg:hidden">
-                        <span className="w-8 h-8 bg-stone-900 text-white font-mono text-xs flex items-center justify-center">
-                          {step.num}
-                        </span>
-                        <span className="tag">{step.duration}</span>
-                      </div>
-                      <span className="hidden lg:inline tag mb-3">{step.duration}</span>
-                      <h3 className="font-display text-xl md:text-2xl font-semibold text-stone-900 mb-3">
-                        {step.title}
-                      </h3>
-                      <p className="text-stone-600 leading-relaxed mb-6 max-w-2xl">{step.desc}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {step.deliverables.map((d) => (
-                          <span key={d} className="tag bg-stone-50">{d}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="mb-10">
+              <p className="eyebrow mb-3">Landing page 699 €</p>
+              <h2 className="heading-lg">Workflow détaillé — 10 à 15 jours</h2>
             </div>
 
-            <div className="mt-8 p-6 md:p-8 border border-accent bg-accent-light text-center">
-              <p className="font-display text-xl font-semibold text-stone-900 mb-2">
+            <div className="space-y-4">
+              {WORKFLOW_STEPS.map((step) => (
+                <div
+                  key={step.num}
+                  className="rounded-2xl border border-slate-200/90 bg-white p-6 md:p-8 shadow-sm hover:border-[#0055FF]/40 transition-all"
+                >
+                  <div className="flex flex-wrap items-center gap-3 mb-4">
+                    <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0055FF] to-[#0088FF] text-white font-mono text-sm font-bold flex items-center justify-center">
+                      {step.num}
+                    </span>
+                    <span className="tag-accent">{step.duration}</span>
+                  </div>
+                  <h3 className="font-display text-xl md:text-2xl font-bold text-slate-900 mb-3">
+                    {step.title}
+                  </h3>
+                  <p className="text-slate-600 leading-relaxed mb-5 max-w-2xl">{step.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {step.deliverables.map((d) => (
+                      <span key={d} className="tag">{d}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 rounded-2xl p-6 md:p-8 bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-100 text-center">
+              <p className="font-display text-xl font-bold text-slate-900 mb-2">
                 Landing page complète à partir de {LANDING_OFFER.price} €
               </p>
-              <p className="text-sm text-stone-600 mb-6">{LANDING_OFFER.tagline}</p>
+              <p className="text-sm text-slate-600 mb-6">{LANDING_OFFER.tagline}</p>
               <Link href="/offre/landing-page" className="btn-primary">
                 Voir l&apos;offre détaillée
                 <ArrowRight size={15} />
@@ -78,29 +69,28 @@ export default function WorkflowPage() {
           </div>
         </section>
 
-        {/* Délais par type de projet */}
-        <section className="section-padding bg-white border-b border-stone-200">
+        <section className="section-padding bg-white border-b border-slate-200">
           <div className="container-wide">
-            <p className="eyebrow mb-4">Délais</p>
+            <p className="eyebrow mb-3">Délais</p>
             <h2 className="heading-lg mb-4">Combien de temps pour votre projet ?</h2>
             <p className="body-lg max-w-2xl mb-10">
               Chaque projet a son propre calendrier. Voici des fourchettes indicatives — le délai exact est
               défini au brief, en fonction du nombre de pages, des fonctionnalités et de vos délais de validation.
             </p>
-            <div className="border border-stone-200 bg-white">
-              {DELIVERY_RANGES.map((item, i) => (
+            <div className="space-y-3">
+              {DELIVERY_RANGES.map((item) => (
                 <div
                   key={item.type}
-                  className={`grid md:grid-cols-12 p-6 md:p-8 ${i < DELIVERY_RANGES.length - 1 ? 'border-b border-stone-200' : ''}`}
+                  className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-5 md:p-6 grid md:grid-cols-12 gap-3 md:gap-6 items-center shadow-sm"
                 >
-                  <div className="md:col-span-4 mb-2 md:mb-0">
-                    <p className="font-display font-semibold text-stone-900">{item.type}</p>
+                  <div className="md:col-span-4">
+                    <p className="font-display font-bold text-slate-900">{item.type}</p>
                   </div>
                   <div className="md:col-span-3">
-                    <span className="tag bg-accent-light text-accent">{item.range}</span>
+                    <span className="tag-accent">{item.range}</span>
                   </div>
-                  <div className="md:col-span-5 mt-2 md:mt-0">
-                    <p className="text-sm text-stone-500">{item.detail}</p>
+                  <div className="md:col-span-5">
+                    <p className="text-sm text-slate-500">{item.detail}</p>
                   </div>
                 </div>
               ))}
@@ -108,40 +98,33 @@ export default function WorkflowPage() {
           </div>
         </section>
 
-        {/* Process projets complexes */}
-        <section className="section-padding bg-white border-b border-stone-200">
+        <section className="section-padding bg-[#F8FAFC] border-b border-slate-200">
           <div className="container-wide">
-            <p className="eyebrow mb-4">Projets avancés</p>
+            <p className="eyebrow mb-3">Projets avancés</p>
             <h2 className="heading-lg mb-4">SaaS, CRM & applications</h2>
-            <p className="body-lg max-w-2xl mb-12">
+            <p className="body-lg max-w-2xl mb-10">
               Pour les projets plus ambitieux, nous adaptons le workflow avec des sprints, une roadmap produit
               et des démos régulières.
             </p>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 border border-stone-200">
-              {PROCESS.map((step, i) => (
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {PROCESS.map((step) => (
                 <div
                   key={step.num}
-                  className={`p-8 ${i < PROCESS.length - 1 ? 'lg:border-r border-stone-200' : ''} ${
-                    i < 2 ? 'md:border-b lg:border-b-0 border-stone-200' : ''
-                  }`}
+                  className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm"
                 >
-                  <span className="font-mono text-sm text-accent mb-4 block">{step.num}</span>
-                  <h3 className="font-display text-lg font-semibold mb-3">{step.title}</h3>
-                  <p className="text-sm text-stone-500 leading-relaxed">{step.desc}</p>
+                  <span className="inline-flex w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#0055FF] font-mono text-sm font-bold items-center justify-center mb-4">
+                    {step.num}
+                  </span>
+                  <h3 className="font-display text-lg font-bold mb-3 text-slate-900">{step.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section-padding bg-accent text-white text-center">
-          <h2 className="font-display text-3xl font-semibold mb-6">Prêt à démarrer ?</h2>
-          <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-white text-stone-900 font-mono text-[11px] uppercase tracking-widest hover:bg-stone-100 transition-colors">
-            Discuter de mon projet
-            <ArrowRight size={16} />
-          </Link>
-        </section>
+        <Cta />
       </main>
       <Footer />
     </>

@@ -20,7 +20,12 @@ function AnimatedCounter({ target, suffix, isVisible }: { target: number; suffix
     requestAnimationFrame(tick)
   }, [isVisible, target])
 
-  return <>{count}{suffix}</>
+  return (
+    <>
+      {count}
+      {suffix}
+    </>
+  )
 }
 
 export default function Stats() {
@@ -28,14 +33,19 @@ export default function Stats() {
   const isVisible = useScrollReveal(ref as React.RefObject<Element>)
 
   return (
-    <section ref={ref} className="py-14 border-y border-stone-200 bg-white">
-      <div className="container-wide grid grid-cols-2 md:grid-cols-4 gap-8">
+    <section ref={ref} className="py-14 border-y border-slate-200 bg-white">
+      <div className="container-wide grid grid-cols-2 md:grid-cols-4 gap-5">
         {STATS.map((stat, i) => (
-          <div key={i} className="text-center">
-            <div className="font-display text-4xl md:text-5xl font-semibold text-stone-900 mb-2">
+          <div
+            key={i}
+            className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-6 text-center shadow-sm"
+          >
+            <div className="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-2">
               <AnimatedCounter target={stat.value} suffix={stat.suffix} isVisible={isVisible} />
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500">{stat.label}</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+              {stat.label}
+            </p>
           </div>
         ))}
       </div>

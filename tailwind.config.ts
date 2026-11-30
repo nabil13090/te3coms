@@ -10,17 +10,17 @@ const config: Config = {
     extend: {
       colors: {
         accent: {
-          DEFAULT: '#1E3A5F',
-          light: '#E8EDF4',
-          dark: '#152A45',
-          bright: '#2563EB',
+          DEFAULT: '#0055FF',
+          light: '#EFF6FF',
+          dark: '#0A192F',
+          bright: '#0088FF',
         },
         brand: {
-          sky: '#0EA5E9',
-          cobalt: '#2563EB',
-          amber: '#F59E0B',
+          sky: '#00A3FF',
+          cobalt: '#0055FF',
+          amber: '#0055FF',
           coral: '#F97316',
-          violet: '#7C3AED',
+          violet: '#6366F1',
         },
       },
       fontFamily: {

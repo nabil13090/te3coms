@@ -1,37 +1,37 @@
 import Link from 'next/link'
 import { AGENCY } from '@/lib/data'
-import { GeoSectionAccent } from '@/components/ui/GeoShapes'
 import { SectionHeader } from '@/components/ui/SectionParts'
 
 export default function AgencySection() {
   return (
-    <section className="section-padding bg-stone-100 border-b border-stone-200">
+    <section className="section-padding bg-[#F8FAFC] border-b border-slate-200">
       <div className="container-wide">
-        <div className="grid lg:grid-cols-2 border border-stone-200 bg-white">
-          <div className="p-8 md:p-12 lg:border-r border-stone-200">
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-8 md:p-12 shadow-sm">
             <SectionHeader
               index="05"
               eyebrow="L'agence"
               title={AGENCY.title}
               description={AGENCY.description}
             />
-            <GeoSectionAccent className="mb-8" />
             <Link href="/agence" className="btn-secondary">
               En savoir plus
             </Link>
           </div>
 
-          <div className="grid grid-rows-3">
+          <div className="space-y-4">
             {AGENCY.values.map((value, i) => (
               <div
                 key={value.title}
-                className={`p-8 md:p-10 ${i < AGENCY.values.length - 1 ? 'border-b border-stone-200' : ''}`}
+                className="rounded-2xl border border-slate-200/90 bg-white p-7 md:p-8 shadow-sm hover:border-[#0055FF]/40 transition-all"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-400 mb-2">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0055FF] mb-2 font-semibold">
                   0{i + 1}
                 </p>
-                <h3 className="font-display text-xl font-semibold tracking-tight mb-2">{value.title}</h3>
-                <p className="text-sm text-stone-500 leading-relaxed">{value.desc}</p>
+                <h3 className="font-display text-xl font-bold tracking-tight mb-2 text-slate-900">
+                  {value.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{value.desc}</p>
               </div>
             ))}
           </div>

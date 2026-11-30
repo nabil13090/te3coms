@@ -1,18 +1,18 @@
 import { MARQUEE_ITEMS } from '@/lib/data'
 
 export default function MarqueeBar() {
-  const doubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
+  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
 
   return (
-    <div className="overflow-hidden py-3 border-b border-accent-dark bg-accent text-white">
-      <div className="flex w-max gap-10" style={{ animation: 'marquee 40s linear infinite' }}>
-        {doubled.map((item, i) => (
-          <span key={i} className="flex items-center gap-10 shrink-0">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 whitespace-nowrap">
+    <div className="relative overflow-hidden border-y border-slate-200 bg-white py-4">
+      <div className="flex w-max animate-[marquee_30s_linear_infinite] items-center">
+        {repeated.map((item, i) => (
+          <div key={i} className="flex items-center">
+            <span className="mx-6 font-display text-xs md:text-sm font-semibold uppercase tracking-wider text-slate-600">
               {item}
             </span>
-            <span className="w-2 h-2 bg-brand-amber shrink-0" />
-          </span>
+            <span className="text-[#0055FF] text-sm">•</span>
+          </div>
         ))}
       </div>
     </div>
