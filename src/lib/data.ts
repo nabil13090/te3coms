@@ -74,7 +74,7 @@ export const CLIENT_LOGOS = [
 
 /** Contact — WhatsApp prioritaire pour devis & renseignements */
 export const CONTACT = {
-  email: 'contact@te3coms.com',
+  email: 'contact@te3coms.fr',
   /**
    * Numéro WhatsApp au format international sans + ni espaces.
    * Ex. 33612345678 pour un 06 12 34 56 78 français.

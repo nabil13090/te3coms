@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CONTACT, NAV_LINKS } from '@/lib/data'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
+import CookieSettingsLink from '@/components/ui/CookieSettingsLink'
 
 export default function Footer() {
   const waUrl = buildWhatsAppUrl(
@@ -91,8 +92,9 @@ export default function Footer() {
             © {new Date().getFullYear()} TE3COMS
           </p>
           <div className="flex gap-6 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-600">
-            <span>Mentions légales</span>
-            <span>Confidentialité</span>
+            <Link href="/confidentialite#mentions" className="hover:text-white transition-colors">Mentions légales</Link>
+            <Link href="/confidentialite" className="hover:text-white transition-colors">Confidentialité</Link>
+            <CookieSettingsLink className="uppercase hover:text-white transition-colors" />
           </div>
         </div>
       </div>

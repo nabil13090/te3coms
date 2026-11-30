@@ -10,7 +10,7 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp'
 
 export const metadata: Metadata = {
   title: 'Contact | TE3COMS',
-  description: 'Demandez un devis ou un renseignement TE3COMS directement sur WhatsApp — avec photos.',
+  description: 'Demandez un devis ou un renseignement à TE3COMS, agence digitale à Marseille — réponse sous 24 h.',
 }
 
 export default function ContactPage() {
@@ -25,9 +25,9 @@ export default function ContactPage() {
       <main>
         <PageHero
           index="08"
-          eyebrow="Contact · WhatsApp"
-          title="Remplissez le formulaire → WhatsApp s'ouvre."
-          description="Pas d'email : au clic sur « Envoyer sur WhatsApp », une conversation s'ouvre avec TE3COMS (votre message déjà écrit). Vous n'avez plus qu'à appuyer sur Envoyer dans WhatsApp."
+          eyebrow="Contact"
+          title="Parlons de votre projet."
+          description="Remplissez le formulaire : votre demande nous arrive directement par email et nous vous répondons sous 24 h ouvrées. Vous préférez WhatsApp ? C'est possible aussi."
         />
 
         <section className="section-padding bg-stone-100 border-b border-stone-200">
@@ -71,8 +71,8 @@ export default function ContactPage() {
                   WhatsApp
                 </p>
                 <p className="text-sm text-stone-400 leading-relaxed">
-                  Remplissez le formulaire : le message s&apos;ouvre dans WhatsApp avec vos accents
-                  correctement affichés. Sur mobile, vos photos partent avec le partage natif.
+                  Besoin d&apos;une réponse rapide ? Cliquez sur « Plutôt sur WhatsApp » sous le formulaire :
+                  votre message s&apos;ouvre déjà rédigé dans WhatsApp.
                 </p>
               </div>
             </div>

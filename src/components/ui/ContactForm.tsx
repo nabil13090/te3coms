@@ -1,7 +1,7 @@
 'use client'
 
 import { FormEvent, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ImagePlus, MessageCircle, X } from 'lucide-react'
+import { ArrowRight, ImagePlus, Mail, MessageCircle, X } from 'lucide-react'
 import { CONTACT } from '@/lib/data'
 import {
   buildQuoteMessage,
@@ -29,7 +29,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
   const fileRef = useRef<HTMLInputElement>(null)
   const [requestType, setRequestType] = useState<'devis' | 'renseignement'>('devis')
   const [previews, setPreviews] = useState<Preview[]>([])
-  const [status, setStatus] = useState<'idle' | 'sending' | 'hint' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'hint' | 'error' | 'sent'>('idle')
   const [hint, setHint] = useState('')
 
   const whatsappReady = useMemo(
@@ -63,14 +63,9 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
     })
   }
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setStatus('sending')
-
-    const form = e.currentTarget
+  function readPayload(form: HTMLFormElement): QuoteFormPayload {
     const fd = new FormData(form)
-
-    const payload: QuoteFormPayload = {
+    return {
       firstName: String(fd.get('firstName') || '').trim(),
       lastName: String(fd.get('lastName') || '').trim(),
       phone: String(fd.get('phone') || '').trim(),
@@ -80,24 +75,52 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
       message: String(fd.get('message') || '').trim(),
       imageNames: previews.map((p) => p.file.name),
     }
+  }
 
+  // Envoi principal : email vers contact@te3coms.fr
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const payload = readPayload(form)
     if (!payload.firstName || !payload.message) {
       setStatus('error')
       setHint('Merci de renseigner au moins le prénom et le message.')
       return
     }
-
-    const message = buildQuoteMessage(payload)
-    const files = previews.map((p) => p.file)
-
+    setStatus('sending')
+    const body = new FormData(form)
+    body.set('requestType', requestType)
+    previews.forEach((p) => body.append('photos', p.file))
     try {
-      const result = await shareToWhatsAppWithFiles(CONTACT.whatsapp, message, files)
+      const res = await fetch('/api/contact', { method: 'POST', body })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Erreur')
+      setStatus('sent')
+      setHint('Merci ! Votre demande a bien été envoyée. Nous vous répondons sous 24 h ouvrées.')
+      form.reset()
+      previews.forEach((p) => URL.revokeObjectURL(p.url))
+      setPreviews([])
+    } catch (err) {
+      setStatus('error')
+      setHint(err instanceof Error && err.message !== 'Erreur' ? err.message : "L'envoi a échoué. Réessayez ou passez par WhatsApp.")
+    }
+  }
 
+  // Option secondaire : WhatsApp
+  async function handleWhatsApp(form: HTMLFormElement | null) {
+    if (!form) return
+    const payload = readPayload(form)
+    if (!payload.firstName || !payload.message) {
+      setStatus('error')
+      setHint('Merci de renseigner au moins le prénom et le message.')
+      return
+    }
+    const files = previews.map((p) => p.file)
+    try {
+      const result = await shareToWhatsAppWithFiles(CONTACT.whatsapp, buildQuoteMessage(payload), files)
       if (result === 'opened' && files.length > 0) {
         setStatus('hint')
-        setHint(
-          `WhatsApp s'ouvre avec votre message. Joignez maintenant vos ${files.length} photo(s) dans la conversation (trombone / galerie).`,
-        )
+        setHint(`WhatsApp s'ouvre avec votre message. Joignez vos ${files.length} photo(s) dans la conversation.`)
       } else {
         setStatus('idle')
         setHint('')
@@ -118,12 +141,14 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
         Devis & renseignements
       </p>
       <h3 className="font-display text-2xl font-semibold tracking-tight text-stone-900 mb-2">
-        Envoyer via WhatsApp
+        Parlez-nous de votre projet
       </h3>
       <p className="text-sm text-stone-500 mb-6">
-        Plus d&apos;email : votre demande s&apos;ouvre directement dans WhatsApp, avec vos photos du
-        chantier ou de votre site actuel.
+        Votre demande nous parvient directement par email, avec vos photos. Vous préférez
+        WhatsApp ? Un bouton est prévu en bas du formulaire.
       </p>
+      {/* Champ piège anti-spam (invisible pour les humains) */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       <div className="grid grid-cols-2 gap-px bg-stone-200 border border-stone-200 mb-px">
         <button
@@ -241,9 +266,8 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
               Photos du chantier / références
             </label>
             <p className="text-xs text-stone-500 leading-relaxed">
-              Ajoutez jusqu&apos;à {MAX_IMAGES} images (site actuel, maquettes, photos). Sur mobile,
-              elles partent avec WhatsApp ; sur ordinateur, joignez-les dans la conversation après
-              l&apos;ouverture.
+              Ajoutez jusqu&apos;à {MAX_IMAGES} images (site actuel, maquettes, photos), {MAX_SIZE_MB} Mo
+              max chacune. Elles sont jointes à votre demande.
             </p>
           </div>
           <button
@@ -285,18 +309,13 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
         )}
       </div>
 
-      {!whatsappReady && (
-        <p className="text-xs text-brand-amber mb-4 bg-amber-50 border border-amber-200 p-3">
-          Configurez votre numéro WhatsApp (`NEXT_PUBLIC_WHATSAPP_NUMBER` ou `CONTACT.whatsapp` dans
-          data.ts) au format 336XXXXXXXX.
-        </p>
-      )}
-
-      {(status === 'hint' || status === 'error') && hint && (
+      {(status === 'hint' || status === 'error' || status === 'sent') && hint && (
         <p
           className={`text-sm mb-4 p-3 border ${
             status === 'error'
               ? 'bg-red-50 border-red-200 text-red-800'
+              : status === 'sent'
+              ? 'bg-green-50 border-green-200 text-green-800'
               : 'bg-accent-light border-accent/30 text-accent'
           }`}
         >
@@ -304,11 +323,23 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
         </p>
       )}
 
-      <button type="submit" className="btn-primary w-full sm:w-auto" disabled={status === 'sending'}>
-        <MessageCircle size={15} strokeWidth={1.5} />
-        {status === 'sending' ? 'Ouverture…' : 'Envoyer sur WhatsApp'}
-        <ArrowRight size={15} strokeWidth={1.5} />
-      </button>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <button type="submit" className="btn-primary w-full sm:w-auto" disabled={status === 'sending'}>
+          <Mail size={15} strokeWidth={1.5} />
+          {status === 'sending' ? 'Envoi…' : 'Envoyer ma demande'}
+          <ArrowRight size={15} strokeWidth={1.5} />
+        </button>
+        {whatsappReady && (
+          <button
+            type="button"
+            onClick={(e) => handleWhatsApp(e.currentTarget.form)}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-stone-200 font-mono text-[10px] uppercase tracking-widest text-stone-700 hover:border-accent hover:text-accent transition-colors"
+          >
+            <MessageCircle size={15} strokeWidth={1.5} />
+            Plutôt sur WhatsApp
+          </button>
+        )}
+      </div>
     </form>
   )
 }
