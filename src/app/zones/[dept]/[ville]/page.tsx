@@ -10,6 +10,7 @@ import JsonLd from '@/components/seo/JsonLd'
 import { allCityPaths, getCity } from '@/lib/seo-local'
 import { SITE_URL } from '@/lib/site'
 import { SERVICES } from '@/lib/data'
+import { CITY_CONTENT } from '@/lib/seo-local-content'
 
 type Props = { params: { dept: string; ville: string } }
 
@@ -22,8 +23,13 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!data) return {}
   const { dept, city } = data
   const title = `Agence web ${city.name} (${dept.code}) — Site internet & SEO local | TE3COMS`
-  const description = `Création de site internet et référencement SEO local à ${city.name} (${dept.name}). ${city.pitch}`
+  const local = CITY_CONTENT[city.slug]
+  const description = local
+    ? `${local.intro[0].slice(0, 150).replace(/\s+\S*$/, '')}… Sites web et SEO local à ${city.name} : TE3COMS.`
+    : `Création de site internet et référencement SEO local à ${city.name} (${dept.name}). ${city.pitch}`
   return {
+    // Les villes sans contenu propre restent accessibles mais ne sont pas indexées
+    robots: local ? undefined : { index: false, follow: true },
     title,
     description,
     keywords: city.keywords,
@@ -37,6 +43,7 @@ export default function CityPage({ params }: Props) {
   if (!data) notFound()
   const { dept, city } = data
   const otherCities = dept.cities.filter((c) => c.slug !== city.slug)
+  const local = CITY_CONTENT[city.slug]
 
   const schema = [
     {
@@ -75,6 +82,19 @@ export default function CityPage({ params }: Props) {
         },
       ],
     },
+    ...(local
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: local.faq.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+        ]
+      : []),
   ]
 
   return (
@@ -116,22 +136,35 @@ export default function CityPage({ params }: Props) {
                 <h2 className="heading-lg mb-4">
                   Pourquoi un site local à {city.name} ?
                 </h2>
+                {local ? (
+                  local.intro.map((para, i) => (
+                    <p
+                      key={i}
+                      className={`text-slate-600 leading-relaxed ${i < local.intro.length - 1 ? 'mb-4' : ''}`}
+                    >
+                      {para}
+                    </p>
+                  ))
+                ) : (
+                  <>
                 <p className="text-slate-600 leading-relaxed mb-4">
-                  Les prospects de {city.name} cherchent des prestataires de confiance près de chez
+                    Les prospects de {city.name} cherchent des prestataires de confiance près de chez
                   eux. TE3COMS conçoit des sites rapides, crédibles et optimisés pour les requêtes
                   locales du {dept.code}, avec un parcours clair vers le devis ou l’appel.
                 </p>
-                <p className="text-slate-600 leading-relaxed">
+                  <p className="text-slate-600 leading-relaxed">
                   Nous couvrons la création, la refonte, le SEO on-page et l’optimisation Google
                   Business Profile pour renforcer votre présence sur Google Maps à {city.name} et
                   dans le {dept.name}.
                 </p>
+                  </>
+                )}
               </div>
 
               <div className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm">
                 <p className="eyebrow mb-4">Requêtes ciblées</p>
                 <div className="flex flex-wrap gap-2">
-                  {city.keywords.map((kw) => (
+                  {(local ? local.searches : city.keywords).map((kw) => (
                     <span key={kw} className="tag-accent">
                       {kw}
                     </span>
@@ -178,6 +211,56 @@ export default function CityPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {local && (
+          <section className="section-padding bg-white border-b border-slate-200">
+            <div className="container-wide">
+              <p className="eyebrow mb-3">Secteurs accompagnés</p>
+              <h2 className="heading-lg mb-8">Ce que nous faisons pour les entreprises de {city.name}</h2>
+              <div className="grid md:grid-cols-2 gap-5">
+                {local.sectors.map((sec) => (
+                  <div key={sec.name} className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-6">
+                    <h3 className="font-display text-lg font-bold text-slate-900 mb-2">{sec.name}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{sec.text}</p>
+                  </div>
+                ))}
+              </div>
+
+              {local.proofs && (
+                <div className="mt-12">
+                  <p className="eyebrow mb-3">Réalisations</p>
+                  <h2 className="heading-lg mb-6">Des sites déjà en ligne près de {city.name}</h2>
+                  <div className="grid md:grid-cols-3 gap-5">
+                    {local.proofs.map((p) => (
+                      <div key={p.title} className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
+                        <h3 className="font-display text-base font-bold text-slate-900 mb-2">{p.title}</h3>
+                        <p className="text-sm text-slate-600 leading-relaxed mb-3">{p.text}</p>
+                        {p.href && (
+                          <Link href={p.href} className="text-sm font-semibold text-[#0055FF] hover:underline">
+                            Voir la fiche projet →
+                          </Link>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-12">
+                <p className="eyebrow mb-3">Questions fréquentes</p>
+                <h2 className="heading-lg mb-6">Site web et SEO à {city.name}</h2>
+                <div className="space-y-4">
+                  {local.faq.map((f) => (
+                    <div key={f.q} className="rounded-2xl border border-slate-200/90 p-6">
+                      <h3 className="font-semibold text-slate-900 mb-2">{f.q}</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">{f.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {otherCities.length > 0 && (
           <section className="section-padding bg-white border-b border-slate-200">

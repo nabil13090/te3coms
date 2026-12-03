@@ -3,6 +3,7 @@ import { SITE_URL } from '@/lib/site'
 import { DEPARTMENTS, allCityPaths } from '@/lib/seo-local'
 import { BLOG_POSTS } from '@/lib/blog-data'
 import { SERVICES } from '@/lib/data'
+import { hasCityContent } from '@/lib/seo-local-content'
 import { MARKETPLACE_PROJECTS } from '@/lib/marketplace-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,7 +40,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }))
 
-  const cities = allCityPaths().map(({ dept, ville }) => ({
+  // Seules les villes avec un contenu propre sont indexables (les autres sont en noindex)
+  const cities = allCityPaths()
+    .filter(({ ville }) => hasCityContent(ville))
+    .map(({ dept, ville }) => ({
     url: `${SITE_URL}/zones/${dept}/${ville}`,
     lastModified: now,
   }))
