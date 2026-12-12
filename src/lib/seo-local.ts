@@ -14,6 +14,8 @@ export type LocalDepartment = {
   title: string
   metaDescription: string
   intro: string
+  /** Paragraphes SEO supplémentaires pour la page département */
+  bodyParagraphs?: string[]
   seoFocus: string[]
   cities: LocalCity[]
 }
@@ -29,6 +31,11 @@ export const DEPARTMENTS: LocalDepartment[] = [
       'Création de site internet, refonte et référencement SEO local dans les Bouches-du-Rhône : Marseille, Aix-en-Provence, Aubagne, Martigues, Arles. TE3COMS.',
     intro:
       'Nous accompagnons les entreprises du 13 — artisans, BTP, cabinets, commerces et PME — pour créer des sites web qui convertissent et se positionnent sur Google dans leur ville et leur bassin de chalandise.',
+    bodyParagraphs: [
+      'Les Bouches-du-Rhône sont le premier marché de PACA : Marseille, Aix-en-Provence, Aubagne, Martigues, Arles, Salon-de-Provence, Istres, La Ciotat. La concurrence y est forte, d’où l’importance d’un SEO local précis, ville par ville et métier par métier.',
+      'Nous créons des sites et des pages locales qui répondent aux requêtes réelles de vos clients, avec une vitesse mobile soignée, un balisage Schema.org et une fiche Google Business Profile cohérente avec votre site.',
+      'Landing page à 699 € HT, site vitrine, refonte ou SEO local : demandez un devis, la réponse arrive sous 24 h avec périmètre, délai et prix fixes.',
+    ],
     seoFocus: [
       'création site internet Marseille',
       'agence web Aix-en-Provence',
@@ -113,6 +120,11 @@ export const DEPARTMENTS: LocalDepartment[] = [
       'Création de site internet et SEO local dans le Var : Toulon, Hyères, Fréjus, Draguignan, Saint-Raphaël. Agence TE3COMS pour artisans et PME.',
     intro:
       'Du littoral varois à l’arrière-pays, nous concevons des sites web orientés conversion et un référencement local adapté à la saisonnalité et à la concurrence du 83.',
+    bodyParagraphs: [
+      'Le Var est un département où la demande de visibilité locale est forte : Toulon et sa métropole, Hyères, la Côte d’Azur varoise (Fréjus, Saint-Raphaël), mais aussi Draguignan, Brignoles et la Provence Verte. Les recherches comme « agence web Var », « agence SEO Var » ou « création site internet Var » montrent que les entreprises cherchent un partenaire proche, qui connaît le terrain.',
+      'TE3COMS intervient dans tout le Var : création de site internet, refonte sans perte de référencement, SEO local et optimisation Google Business Profile. Chaque ville a ses propres requêtes, c’est pourquoi nous construisons des pages locales utiles plutôt que des textes dupliqués.',
+      'Si vous cherchez un consultant en référencement dans le Var, voici notre méthode : un audit de départ, des priorités chiffrées, des corrections techniques, des contenus locaux rédigés pour vos clients et un suivi dans la Search Console. Devis fixe sous 24 h.',
+    ],
     seoFocus: [
       'création site internet Toulon',
       'agence web Var',
@@ -181,6 +193,11 @@ export const DEPARTMENTS: LocalDepartment[] = [
       'Création de site internet et référencement SEO dans le Vaucluse : Avignon, Orange, Carpentras, Cavaillon, Apt. TE3COMS agence web PACA.',
     intro:
       'Nous aidons les entreprises du 84 à se rendre visibles sur Google avec des sites clairs, rapides et des pages locales ciblant Avignon et les bassins du Vaucluse.',
+    bodyParagraphs: [
+      'Le Vaucluse réunit Avignon, Orange, Carpentras, Cavaillon et Apt : une économie mêlant tourisme, agriculture, commerces et services. Les entreprises y gagnent à être visibles à la fois sur les requêtes locales et sur celles des visiteurs.',
+      'Nous accompagnons les créations de site et les refontes en protégeant l’existant : redirections 301, structure claire, balises soignées, Schema.org et Google Business Profile alignés.',
+      'Chaque projet est mené avec un devis fixe, un planning précis et une livraison orientée prise de contact sur mobile.',
+    ],
     seoFocus: [
       'création site internet Avignon',
       'agence web Vaucluse',
@@ -241,6 +258,11 @@ export const DEPARTMENTS: LocalDepartment[] = [
       'Création de site internet et SEO local dans le 04 : Digne-les-Bains, Manosque, Sisteron. Agence web TE3COMS pour PME et artisans.',
     intro:
       'Dans le 04, la visibilité locale compte autant que l’image de marque. Nous livrons des sites sobres, rapides et optimisés pour Digne, Manosque, Sisteron et les vallées alentours.',
+    bodyParagraphs: [
+      'Dans les Alpes-de-Haute-Provence (Manosque, Digne-les-Bains, Sisteron), les volumes de recherche sont plus faibles, mais l’intention est élevée et la concurrence SEO plus abordable. Un site clair, une fiche Google complète et quelques contenus locaux bien ciblés suffisent souvent à prendre la première place.',
+      'TE3COMS conçoit des sites rapides et des pages locales pour les artisans, commerçants, professions libérales et acteurs du tourisme du 04, avec un suivi simple de la visibilité dans la Search Console.',
+      'Une agence web à Manosque, Digne ou Sisteron, c’est avant tout un partenaire joignable, qui livre vite et qui parle concret : périmètre, délai, prix.',
+    ],
     seoFocus: [
       'création site internet Digne-les-Bains',
       'agence web Manosque',
@@ -285,6 +307,11 @@ export const DEPARTMENTS: LocalDepartment[] = [
       'Création de site internet et SEO local dans les Hautes-Alpes : Gap, Briançon, Embrun. TE3COMS — sites web pour entreprises du 05.',
     intro:
       'Entre stations, vallées et bassin gapençais, nous créons des sites adaptés au 05 : performance, SEO local et prise de contact simple pour vos clients.',
+    bodyParagraphs: [
+      'Les Hautes-Alpes (Gap, Briançon, Embrun) combinent un marché local de commerces, d’artisans et de services avec une forte activité touristique saisonnière. Le référencement doit donc être à la fois local et réactif aux saisons.',
+      'Nous créons des sites mobile-first, mettons à jour votre fiche Google Business Profile à chaque saison et publions des contenus utiles à vos clients, que ce soit pour une demande de devis ou une réservation.',
+      'Un tarif fixe, un planning annoncé et une prise en main simple : c’est notre engagement pour les entreprises du 05.',
+    ],
     seoFocus: [
       'création site internet Gap',
       'agence web Hautes-Alpes',

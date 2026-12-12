@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -8,8 +9,10 @@ import Cta from '@/components/sections/Cta'
 import { SERVICES, TECH_STACK_GROUPS } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Services | TE3COMS',
+  title: 'Services : création de site, SEO local, SaaS & CRM',
   description: 'Création SaaS, sites web WordPress & Next.js, CRM sur mesure, applications PWA, refonte et SEO.',
+  alternates: { canonical: `${SITE_URL}/services` },
+  openGraph: { url: `${SITE_URL}/services`, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
 }
 
 export default function ServicesPage() {

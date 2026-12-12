@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer'
 import PageHero from '@/components/ui/PageHero'
 import Cta from '@/components/sections/Cta'
 import { SERVICES } from '@/lib/data'
+import { SITE_URL } from '@/lib/site'
 
 type Props = { params: { slug: string } }
 
@@ -17,7 +18,15 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const service = SERVICES.find((s) => s.slug === params.slug)
   if (!service) return {}
-  return { title: `${service.title} | TE3COMS`, description: service.shortDesc }
+  const url = `${SITE_URL}/services/${service.slug}`
+  const title = `${service.title} à Marseille`
+  const description = `${service.shortDesc} Agence TE3COMS à Marseille, Aix-en-Provence et en PACA. Devis gratuit sous 24 h.`
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
+  }
 }
 
 function TechGroup({ label, items }: { label: string; items: string[] }) {

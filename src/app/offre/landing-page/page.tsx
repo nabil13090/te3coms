@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -8,8 +9,10 @@ import Cta from '@/components/sections/Cta'
 import { LANDING_OFFER, WORKFLOW_STEPS } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Landing page 699€ | TE3COMS — Conception & développement',
+  title: 'Landing page à 699 € HT, clé en main',
   description: LANDING_OFFER.description,
+  alternates: { canonical: `${SITE_URL}/offre/landing-page` },
+  openGraph: { url: `${SITE_URL}/offre/landing-page`, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
 }
 
 export default function LandingOfferPage() {

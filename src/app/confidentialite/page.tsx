@@ -4,7 +4,7 @@ import Footer from '@/components/layout/Footer'
 import { CONTACT } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Confidentialité, cookies & mentions légales | TE3COMS',
+  title: 'Confidentialité, cookies & mentions légales',
   description: 'Politique de confidentialité, gestion des cookies et mentions légales du site te3coms.fr.',
 }
 

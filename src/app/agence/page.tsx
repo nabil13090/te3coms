@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import PageHero from '@/components/ui/PageHero'
@@ -7,8 +8,10 @@ import Cta from '@/components/sections/Cta'
 import { AGENCY, STATS } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: "L'agence | TE3COMS",
+  title: 'Agence web Marseille & Aix-en-Provence',
   description: 'TE3COMS — agence digitale spécialisée en sites web, SaaS, CRM et PWA.',
+  alternates: { canonical: `${SITE_URL}/agence` },
+  openGraph: { url: `${SITE_URL}/agence`, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
 }
 
 export default function AgencePage() {

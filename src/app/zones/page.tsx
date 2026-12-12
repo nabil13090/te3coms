@@ -10,7 +10,7 @@ import { DEPARTMENTS } from '@/lib/seo-local'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Zones d’intervention SEO local PACA | TE3COMS',
+  title: 'Zones d’intervention : agence web SEO local en PACA',
   description:
     'Agence web TE3COMS : création de site et SEO local dans les Bouches-du-Rhône (13), Var (83), Vaucluse (84), Alpes-de-Haute-Provence (04) et Hautes-Alpes (05).',
   alternates: { canonical: `${SITE_URL}/zones` },

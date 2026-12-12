@@ -20,7 +20,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const post = getPost(params.slug)
   if (!post) return {}
   return {
-    title: `${post.title} | Blog TE3COMS`,
+    title: `${post.title} | Blog`,
     description: post.excerpt,
     keywords: post.keywords,
     alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },

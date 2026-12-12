@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Hero from '@/components/sections/Hero'
@@ -14,6 +15,10 @@ import Cta from '@/components/sections/Cta'
 import JsonLd from '@/components/seo/JsonLd'
 import { SITE_URL, SITE_NAME } from '@/lib/site'
 import { DEPARTMENTS } from '@/lib/seo-local'
+
+export const metadata: Metadata = {
+  alternates: { canonical: SITE_URL },
+}
 
 export default function Home() {
   const orgSchema = {

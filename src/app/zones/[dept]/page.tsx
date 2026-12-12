@@ -129,6 +129,22 @@ export default function DepartmentPage({ params }: Props) {
           </div>
         </section>
 
+        {dept.bodyParagraphs?.length ? (
+          <section className="section-padding bg-white border-b border-slate-200">
+            <div className="container-wide max-w-3xl">
+              <p className="eyebrow mb-3">Agence web {dept.name}</p>
+              <h2 className="heading-lg mb-6">Votre visibilité Google dans le {dept.code}</h2>
+              <div className="space-y-4">
+                {dept.bodyParagraphs.map((p) => (
+                  <p key={p.slice(0, 40)} className="body-lg">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         <section className="section-padding bg-white border-b border-slate-200">
           <div className="container-wide grid lg:grid-cols-2 gap-8">
             <div>

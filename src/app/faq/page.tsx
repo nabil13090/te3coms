@@ -11,7 +11,7 @@ import { LOCAL_FAQ } from '@/lib/seo-local'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'FAQ — Création de site & SEO local PACA | TE3COMS',
+  title: 'FAQ — Création de site & SEO local en PACA',
   description:
     'Questions fréquentes sur la création de site, le SEO local, Google Business Profile, délais et tarifs en Bouches-du-Rhône, Var, Vaucluse, 04 et 05.',
   alternates: { canonical: `${SITE_URL}/faq` },

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
@@ -8,8 +9,10 @@ import Cta from '@/components/sections/Cta'
 import { WORKFLOW_STEPS, PROCESS, LANDING_OFFER, DELIVERY_RANGES } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Notre méthode & workflow | TE3COMS',
+  title: 'Notre méthode de création de site web',
   description: 'Découvrez notre processus de A à Z : brief, conception, développement, SEO et mise en ligne.',
+  alternates: { canonical: `${SITE_URL}/workflow` },
+  openGraph: { url: `${SITE_URL}/workflow`, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
 }
 
 export default function WorkflowPage() {

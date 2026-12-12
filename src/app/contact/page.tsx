@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import { Mail, MapPin, Clock, MessageCircle } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -9,8 +10,10 @@ import { CONTACT } from '@/lib/data'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 
 export const metadata: Metadata = {
-  title: 'Contact | TE3COMS',
+  title: 'Contact & devis gratuit sous 24 h',
   description: 'Demandez un devis ou un renseignement à TE3COMS, agence web à Marseille — réponse sous 24 h.',
+  alternates: { canonical: `${SITE_URL}/contact` },
+  openGraph: { url: `${SITE_URL}/contact`, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
 }
 
 export default function ContactPage() {

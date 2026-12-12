@@ -10,7 +10,7 @@ import { BLOG_POSTS } from '@/lib/blog-data'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Blog SEO & création de site PACA | TE3COMS',
+  title: 'Blog SEO & création de site en PACA',
   description:
     'Guides pratiques : création de site à Marseille, SEO local Bouches-du-Rhône, Var, Vaucluse, 04 et 05, Google Business Profile et budgets.',
   alternates: { canonical: `${SITE_URL}/blog` },

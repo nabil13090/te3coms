@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -17,10 +18,14 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: PageProps): Metadata {
   const app = MARKETPLACE_PROJECTS.find((project) => project.slug === params.slug)
-  if (!app) return { title: 'Projet introuvable | TE3COMS' }
+  if (!app) return { title: 'Projet introuvable' }
+  const url = `${SITE_URL}/marketplace/${app.slug}`
+  const title = `${app.name} — ${app.projectType} | Réalisation`
   return {
-    title: `${app.name} — ${app.projectType} | Réalisation TE3COMS`,
+    title,
     description: app.shortDesc,
+    alternates: { canonical: url },
+    openGraph: { title, description: app.shortDesc, url, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
   }
 }
 

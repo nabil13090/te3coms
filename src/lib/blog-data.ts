@@ -287,6 +287,200 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'referencement-google-marseille-guide',
+    title: 'Référencement Google à Marseille : par où commencer en 2026',
+    excerpt:
+      'Les étapes concrètes pour apparaître sur Google à Marseille : technique, pages locales, fiche Google Business Profile et avis.',
+    date: '2026-12-09',
+    readingTime: '7 min',
+    category: 'SEO Local',
+    coverLabel: 'Marseille · SEO',
+    keywords: ['référencement google marseille', 'référencement local Marseille', 'SEO Marseille'],
+    relatedDepts: ['bouches-du-rhone'],
+    content: [
+      {
+        type: 'p',
+        text: 'Se positionner sur Google à Marseille demande de la méthode : la concurrence est dense et les recherches se font souvent sur mobile, avec une intention locale (« électricien Marseille 8e », « avocat Marseille »). Voici l’ordre dans lequel agir pour obtenir des résultats durables.',
+      },
+      { type: 'h2', text: '1. Vérifier les bases techniques' },
+      {
+        type: 'p',
+        text: 'Un site lent, mal indexé ou dont les pages se concurrencent entre elles perd des positions avant même d’avoir travaillé le contenu. Contrôlez dans la Search Console que vos pages principales sont indexées, que chaque page possède sa propre balise canonical, et que votre plan du site est à jour.',
+      },
+      { type: 'h2', text: '2. Une page par service et par zone' },
+      {
+        type: 'p',
+        text: 'Google positionne des pages, pas des sites. Une page « création de site internet Marseille », une page « refonte de site », une page « SEO local » valent mieux qu’une page unique qui dit tout. Rédigez-les pour vos clients : prestation, zone, preuves, tarifs indicatifs, appel à l’action.',
+      },
+      { type: 'h2', text: '3. Soigner la fiche Google Business Profile' },
+      {
+        type: 'ul',
+        items: [
+          'Catégorie principale exacte, catégories secondaires pertinentes',
+          'Nom, adresse et téléphone identiques à ceux de votre site',
+          'Photos réelles et récentes, services et horaires à jour',
+          'Réponse à chaque avis, avec le métier et la ville de façon naturelle',
+        ],
+      },
+      { type: 'h2', text: '4. Collecter des avis régulièrement' },
+      {
+        type: 'p',
+        text: 'Les avis récents et nombreux rassurent les clients et renforcent votre présence dans le pack local. Demandez un avis à la fin de chaque chantier ou prestation, avec un lien direct.',
+      },
+      { type: 'h2', text: '5. Mesurer et ajuster' },
+      {
+        type: 'p',
+        text: 'Suivez dans la Search Console les requêtes qui génèrent des impressions mais peu de clics : leur titre ou leur description est souvent à retravailler. C’est le levier le plus rapide pour gagner du trafic sans publier de nouvelle page.',
+      },
+      {
+        type: 'p',
+        text: 'Besoin d’un diagnostic de votre visibilité à Marseille ? Demandez un devis : nous vous répondons sous 24 h avec un plan d’actions chiffré.',
+      },
+    ],
+  },
+  {
+    slug: 'agence-seo-var-referencement-local',
+    title: 'Agence SEO dans le Var : ce qu’un référencement local doit vraiment couvrir',
+    excerpt:
+      'Toulon, Hyères, Fréjus, Draguignan : les chantiers qui comptent pour progresser sur Google dans le Var, sans promesse irréaliste.',
+    date: '2026-12-10',
+    readingTime: '7 min',
+    category: 'SEO Local',
+    coverLabel: 'Var · 83',
+    keywords: ['agence SEO Var', 'agence web Var', 'consultant référencement Var', 'création site internet Var'],
+    relatedDepts: ['var'],
+    content: [
+      {
+        type: 'p',
+        text: 'Dans le Var, de nombreuses entreprises cherchent une agence SEO ou un consultant en référencement. Avant de choisir, il est utile de savoir ce qu’un référencement local sérieux inclut, et ce qu’il ne peut pas garantir : personne ne peut promettre la première place sur Google.',
+      },
+      { type: 'h2', text: 'Un audit de départ' },
+      {
+        type: 'p',
+        text: 'Le travail commence par un état des lieux : indexation, vitesse, balises, structure des pages, fiche Google Business Profile et requêtes déjà visibles dans la Search Console. Cet audit donne des priorités chiffrées, pas une liste générique.',
+      },
+      { type: 'h2', text: 'Des pages locales utiles' },
+      {
+        type: 'p',
+        text: 'Toulon, Hyères, Fréjus, Saint-Raphaël, Draguignan, Brignoles : chaque ville a ses habitudes de recherche. Les pages locales doivent parler de vos prestations dans la ville, avec des informations réelles, et non répéter le même texte en changeant le nom.',
+      },
+      { type: 'h2', text: 'Ce qu’un consultant référencement doit livrer' },
+      {
+        type: 'ul',
+        items: [
+          'Correction des erreurs techniques (canonical, plan du site, vitesse)',
+          'Titres et descriptions rédigés pour le clic',
+          'Pages services et pages villes rédigées pour vos clients',
+          'Optimisation de la fiche Google et stratégie d’avis',
+          'Un suivi mensuel simple dans la Search Console',
+        ],
+      },
+      { type: 'h2', text: 'Un calendrier réaliste' },
+      {
+        type: 'p',
+        text: 'Les corrections techniques produisent des effets en quelques semaines, les positions locales se construisent en général sur plusieurs mois selon la concurrence de votre ville et votre secteur. Méfiez-vous des engagements de résultats garantis.',
+      },
+      {
+        type: 'p',
+        text: 'Vous êtes dans le Var et voulez un plan d’actions pour votre site ? Contactez-nous : devis fixe sous 24 h.',
+      },
+    ],
+  },
+  {
+    slug: 'agence-web-manosque-alpes-haute-provence',
+    title: 'Agence web à Manosque : un site qui apporte des clients dans le 04',
+    excerpt:
+      'Pourquoi un site local clair et une fiche Google soignée suffisent à se démarquer à Manosque, Digne et Sisteron.',
+    date: '2026-12-11',
+    readingTime: '6 min',
+    category: 'Création de site',
+    coverLabel: 'Manosque · 04',
+    keywords: ['agence web Manosque', 'création site Manosque', 'SEO local Alpes-de-Haute-Provence'],
+    relatedDepts: ['alpes-de-haute-provence'],
+    content: [
+      {
+        type: 'p',
+        text: 'À Manosque comme dans le reste des Alpes-de-Haute-Provence, les volumes de recherche sont plus modestes qu’à Marseille. Mais les internautes qui tapent « plombier Manosque » ou « agence web Manosque » sont prêts à appeler : bien positionné, un site local rapporte des contacts qualifiés.',
+      },
+      { type: 'h2', text: 'Cibler précisément vos services' },
+      {
+        type: 'p',
+        text: 'Listez vos trois à cinq prestations principales et créez une page par prestation. Mentionnez vos communes d’intervention (Manosque, Gréoux-les-Bains, Valensole, Oraison, Sainte-Tulle) dans des contenus utiles, pas dans une liste de mots-clés.',
+      },
+      { type: 'h2', text: 'Une fiche Google complète' },
+      {
+        type: 'ul',
+        items: [
+          'Catégories exactes et description claire',
+          'Zone de service renseignée',
+          'Photos réelles de vos réalisations',
+          'Avis récents, avec réponses',
+        ],
+      },
+      { type: 'h2', text: 'Rapidité et mobile' },
+      {
+        type: 'p',
+        text: 'La majorité des recherches locales viennent du téléphone. Un site léger, des boutons d’appel et de WhatsApp visibles immédiatement et un formulaire court font la différence.',
+      },
+      { type: 'h2', text: 'Budget' },
+      {
+        type: 'p',
+        text: 'Une landing page claire démarre à 699 € HT, un site vitrine se chiffre sur devis. Dans les deux cas, le prix et le délai sont annoncés avant de démarrer.',
+      },
+      {
+        type: 'p',
+        text: 'Vous êtes à Manosque, Digne ou Sisteron ? Écrivez-nous pour une étude gratuite de votre projet.',
+      },
+    ],
+  },
+  {
+    slug: 'consultant-referencement-var-que-fait-il',
+    title: 'Consultant en référencement dans le Var : que fait-il concrètement ?',
+    excerpt:
+      'Missions, livrables et questions à poser avant de confier le référencement de votre site à un consultant ou une agence dans le Var.',
+    date: '2026-12-12',
+    readingTime: '6 min',
+    category: 'Stratégie',
+    coverLabel: 'Var · SEO',
+    keywords: ['consultant référencement Var', 'agence référencement Var', 'référencement naturel Var'],
+    relatedDepts: ['var', 'bouches-du-rhone'],
+    content: [
+      {
+        type: 'p',
+        text: 'Un consultant en référencement ne « fait pas remonter un site par magie ». Son rôle est d’identifier ce qui empêche votre site d’apparaître, de le corriger dans le bon ordre, puis de mesurer l’effet. Voici ce que vous devez attendre dans le Var.',
+      },
+      { type: 'h2', text: 'Diagnostic' },
+      {
+        type: 'p',
+        text: 'Indexation, canonical, vitesse, structure des pages, balises, données structurées, contenus, fiche Google : tout est passé en revue et priorisé selon l’impact attendu.',
+      },
+      { type: 'h2', text: 'Corrections et contenus' },
+      {
+        type: 'p',
+        text: 'Les erreurs techniques sont corrigées d’abord, puis les pages principales sont retravaillées : titres, descriptions, contenus, maillage interne. Les pages locales sont ensuite développées pour les villes qui comptent pour votre activité.',
+      },
+      { type: 'h2', text: 'Questions à poser avant de signer' },
+      {
+        type: 'ul',
+        items: [
+          'Quelles actions précises sont comprises dans le devis ?',
+          'Comment les résultats seront-ils mesurés (Search Console) ?',
+          'Qui rédige les contenus, et sont-ils propres à mon activité ?',
+          'Que se passe-t-il à la fin de la mission : suis-je propriétaire de tout ?',
+        ],
+      },
+      { type: 'h2', text: 'Ce qu’aucun consultant sérieux ne promet' },
+      {
+        type: 'p',
+        text: 'Une position garantie sur Google. Les moteurs évoluent, la concurrence aussi. Un bon consultant s’engage sur une méthode, un calendrier et un suivi transparent.',
+      },
+      {
+        type: 'p',
+        text: 'Pour un audit de votre site dans le Var ou les Bouches-du-Rhône, demandez un devis : réponse sous 24 h.',
+      },
+    ],
+  },
 ]
 
 export function getPost(slug: string) {

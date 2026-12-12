@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import PageHero from '@/components/ui/PageHero'
@@ -6,9 +7,11 @@ import MarketplaceClient from '@/components/marketplace/MarketplaceClient'
 import { MARKETPLACE_PROJECTS } from '@/lib/marketplace-data'
 
 export const metadata: Metadata = {
-  title: 'Selected Works & Réalisations Web | TE3COMS® Studio',
+  title: 'Réalisations web : sites vitrines, refontes & plateformes',
   description:
     'Explorez nos sites web réalisés : sites vitrines haut de gamme, refontes corporate, catalogues B2B, réservation en ligne et plateformes SaaS.',
+  alternates: { canonical: `${SITE_URL}/realisations` },
+  openGraph: { url: `${SITE_URL}/realisations`, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS' },
 }
 
 export default function RealisationsPage() {

@@ -22,7 +22,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const data = getCity(params.dept, params.ville)
   if (!data) return {}
   const { dept, city } = data
-  const title = `Agence web ${city.name} (${dept.code}) — Site internet & SEO local | TE3COMS`
+  const title = `Agence web ${city.name} (${dept.code}) — Site internet & SEO local`
   const local = CITY_CONTENT[city.slug]
   const description = local
     ? `${local.intro[0].slice(0, 150).replace(/\s+\S*$/, '')}… Sites web et SEO local à ${city.name} : TE3COMS.`
@@ -34,7 +34,7 @@ export function generateMetadata({ params }: Props): Metadata {
     description,
     keywords: city.keywords,
     alternates: { canonical: `${SITE_URL}/zones/${dept.slug}/${city.slug}` },
-    openGraph: { title, description, type: 'website' },
+    openGraph: { title, description, type: 'website', locale: 'fr_FR', siteName: 'TE3COMS', url: `${SITE_URL}/zones/${dept.slug}/${city.slug}` },
   }
 }
 
